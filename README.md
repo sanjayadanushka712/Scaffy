@@ -1,4 +1,8 @@
-# Scaffy
+<p align="center">
+  <img src="https://raw.githubusercontent.com/sanjayadanushka712/Scaffy/main/scaffy.png" alt="Scaffy logo" width="180">
+</p>
+
+<h1 align="center">Scaffy</h1>
 
 A pip-installable CLI that generates a **complete** FastAPI + SQLAlchemy backend:
 
