@@ -3,8 +3,8 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "scaffy"
-version = "0.4.0"
+name = "fastapi-scaffy"
+version = "0.4.1"
 description = "Scaffy: generate a complete FastAPI backend project"
 readme = "README.md"
 requires-python = ">=3.10"

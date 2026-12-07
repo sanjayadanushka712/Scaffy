@@ -16,6 +16,29 @@ A pip-installable CLI that generates a **complete** FastAPI backend:
 
 ## Install
 
+### PyPI (recommended)
+
+```bash
+pipx install fastapi-scaffy
+# or:
+pip install fastapi-scaffy
+```
+
+The command is `scaffy`:
+
+```bash
+scaffy --help
+```
+
+### AUR (Arch Linux)
+
+```bash
+yay -S scaffy
+# or: paru -S scaffy
+```
+
+### From source
+
 ```bash
 git clone https://github.com/sanjayadanushka712/Scaffy.git
 cd Scaffy
