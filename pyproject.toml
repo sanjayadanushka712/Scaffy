@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "scaffy"
+version = "0.3.0"
+description = "Scaffy: generate a complete FastAPI backend project"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["jinja2>=3.1"]
+
+[project.scripts]
+scaffy = "scaffy.cli:main"
+
+[project.optional-dependencies]
+dev = ["build", "twine"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scaffy"]

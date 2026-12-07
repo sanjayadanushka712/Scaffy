@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+{% if with_db %}
+sqlalchemy
+psycopg[binary]
+{% endif %}
+{% if with_alembic %}
+alembic
+{% endif %}
+{% if with_tests %}
+pytest
+httpx
+{% endif %}
