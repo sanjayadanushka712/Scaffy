@@ -1,0 +1,22 @@
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+
+from app.core.database import get_db
+from app.models.{{ resource_name }} import {{ resource_class }}
+from app.schemas.{{ resource_name }} import {{ resource_class }}Create, {{ resource_class }}Read
+from app.services.{{ resource_name }} import {{ resource_class }}Service
+
+router = APIRouter(prefix="/{{ resource_plural }}", tags=["{{ resource_plural }}"])
+
+
+@router.get("", response_model=list[{{ resource_class }}Read])
+def list_{{ resource_plural }}(db: Session = Depends(get_db)) -> list[{{ resource_class }}]:
+    return {{ resource_class }}Service(db).list()
+
+
+@router.post("", response_model={{ resource_class }}Read, status_code=201)
+def create_{{ resource_name }}(
+    payload: {{ resource_class }}Create,
+    db: Session = Depends(get_db),
+) -> {{ resource_class }}:
+    return {{ resource_class }}Service(db).create(payload)

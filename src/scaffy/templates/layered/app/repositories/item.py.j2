@@ -1,0 +1,20 @@
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.models.{{ resource_name }} import {{ resource_class }}
+from app.schemas.{{ resource_name }} import {{ resource_class }}Create
+
+
+class {{ resource_class }}Repository:
+    def __init__(self, db: Session) -> None:
+        self.db = db
+
+    def list(self) -> list[{{ resource_class }}]:
+        return list(self.db.scalars(select({{ resource_class }})))
+
+    def create(self, data: {{ resource_class }}Create) -> {{ resource_class }}:
+        obj = {{ resource_class }}(**data.model_dump())
+        self.db.add(obj)
+        self.db.commit()
+        self.db.refresh(obj)
+        return obj

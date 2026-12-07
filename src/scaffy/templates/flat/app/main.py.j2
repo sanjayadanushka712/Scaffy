@@ -1,0 +1,31 @@
+{% if with_db and not with_alembic %}
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
+{% endif %}
+from fastapi import FastAPI
+
+{% if with_db and not with_alembic %}
+from app.database import Base, engine
+{% endif %}
+from app.routers import health
+
+{% if with_db and not with_alembic %}
+
+@asynccontextmanager
+async def lifespan(_: object) -> AsyncIterator[None]:
+    Base.metadata.create_all(bind=engine)
+    yield
+
+{% endif %}
+{% if with_db and not with_alembic %}
+app = FastAPI(title="{{ project_name }}", lifespan=lifespan)
+{% else %}
+app = FastAPI(title="{{ project_name }}")
+{% endif %}
+app.include_router(health.router)
+
+
+@app.get("/")
+def root() -> dict[str, str]:
+    return {"service": "{{ package_name }}", "docs": "/docs"}

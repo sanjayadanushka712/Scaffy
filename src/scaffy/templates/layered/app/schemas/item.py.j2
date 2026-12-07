@@ -1,0 +1,15 @@
+from pydantic import BaseModel, ConfigDict
+
+
+class {{ resource_class }}Base(BaseModel):
+    name: str
+
+
+class {{ resource_class }}Create({{ resource_class }}Base):
+    pass
+
+
+class {{ resource_class }}Read({{ resource_class }}Base):
+    id: int
+
+    model_config = ConfigDict(from_attributes=True)

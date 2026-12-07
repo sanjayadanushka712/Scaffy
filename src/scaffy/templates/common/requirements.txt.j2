@@ -5,10 +5,9 @@ python-dotenv
 sqlalchemy
 psycopg[binary]
 {% endif %}
+{% if with_db and layout == "layered" %}
+pydantic-settings
+{% endif %}
 {% if with_alembic %}
 alembic
-{% endif %}
-{% if with_tests %}
-pytest
-httpx
 {% endif %}

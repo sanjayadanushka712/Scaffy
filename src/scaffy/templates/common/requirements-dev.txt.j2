@@ -1,0 +1,8 @@
+{% if with_tests %}
+pytest
+httpx
+{% endif %}
+{% if with_tests or with_ci %}
+ruff
+mypy
+{% endif %}

@@ -1,0 +1,15 @@
+# ruff: noqa: E402, I001
+from fastapi import APIRouter
+
+from app.api.routes import health
+{% if with_db %}
+from app.api.routes import {{ resource_plural }}
+{% endif %}
+# scaffy:router-imports
+
+api_router = APIRouter()
+api_router.include_router(health.router)
+{% if with_db %}
+api_router.include_router({{ resource_plural }}.router)
+{% endif %}
+# scaffy:routers

@@ -1,0 +1,30 @@
+.PHONY: install run{% if with_tests %} test{% endif %}{% if with_alembic %} migrate{% endif %}{% if with_ci %} lint format typecheck{% endif %}
+
+install:
+	python -m venv .venv
+	.venv/bin/pip install -r requirements.txt
+{% if with_tests or with_ci %}
+	.venv/bin/pip install -r requirements-dev.txt
+{% endif %}
+{% if with_db %}
+	cp -n env.example .env || true
+{% endif %}
+
+run:
+	.venv/bin/uvicorn app.main:app --reload
+{% if with_tests %}
+test:
+	.venv/bin/pytest
+{% endif %}
+{% if with_alembic %}
+migrate:
+	.venv/bin/alembic upgrade head
+{% endif %}
+{% if with_ci %}
+lint:
+	.venv/bin/ruff check .
+format:
+	.venv/bin/ruff format .
+typecheck:
+	.venv/bin/mypy app
+{% endif %}

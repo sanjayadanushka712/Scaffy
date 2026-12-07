@@ -1,0 +1,39 @@
+{% if with_repositories %}
+from sqlalchemy.orm import Session
+
+from app.models.{{ resource_name }} import {{ resource_class }}
+from app.repositories.{{ resource_name }} import {{ resource_class }}Repository
+from app.schemas.{{ resource_name }} import {{ resource_class }}Create
+
+
+class {{ resource_class }}Service:
+    def __init__(self, db: Session) -> None:
+        self.repository = {{ resource_class }}Repository(db)
+
+    def list(self) -> list[{{ resource_class }}]:
+        return self.repository.list()
+
+    def create(self, data: {{ resource_class }}Create) -> {{ resource_class }}:
+        return self.repository.create(data)
+{% else %}
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.models.{{ resource_name }} import {{ resource_class }}
+from app.schemas.{{ resource_name }} import {{ resource_class }}Create
+
+
+class {{ resource_class }}Service:
+    def __init__(self, db: Session) -> None:
+        self.db = db
+
+    def list(self) -> list[{{ resource_class }}]:
+        return list(self.db.scalars(select({{ resource_class }})))
+
+    def create(self, data: {{ resource_class }}Create) -> {{ resource_class }}:
+        obj = {{ resource_class }}(**data.model_dump())
+        self.db.add(obj)
+        self.db.commit()
+        self.db.refresh(obj)
+        return obj
+{% endif %}
